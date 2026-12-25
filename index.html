@@ -1,121 +1,117 @@
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html><html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PURE STATUS HD</title>
-
-<style>
+<title>PURE STATUS HD | DERUNE</title><style>
 *{box-sizing:border-box}
 body{
  margin:0;
- min-height:100vh;
- background:#080b14;
+ background:#080d18;
  color:white;
  font-family:Arial,sans-serif;
- display:flex;
- justify-content:center;
- align-items:center;
- padding:20px;
+ padding:25px 15px;
 }
-.card{
- width:100%;
- max-width:390px;
- background:#121b2b;
- border:1px solid #263c58;
- border-radius:18px;
- padding:30px 22px;
+.container{
+ max-width:430px;
+ margin:auto;
  text-align:center;
+}
+header{
+ padding:25px 10px;
 }
 h1{
  color:#00d9ff;
- letter-spacing:2px;
+ letter-spacing:3px;
  font-size:27px;
 }
-.subtitle{color:#9baabe;font-size:13px}
-.status{
- margin:25px 0;
- padding:12px;
- background:#0b2633;
- border-radius:8px;
- color:#00e6a0;
- font-size:12px;
+header p{color:#9ca3af}
+.card{
+ background:#131e30;
+ border:1px solid #263c58;
+ border-radius:16px;
+ padding:22px;
+ margin:18px 0;
 }
 button{
  width:100%;
- padding:14px;
+ padding:15px;
  border:0;
  border-radius:9px;
  font-weight:bold;
+ font-size:14px;
+ cursor:pointer;
+ margin-top:12px;
+}
+.photo{background:#00d9ff;color:#06121c}
+.video{background:#9875ff;color:white}
+.group{background:#13b96b;color:white}
+input{
+ display:none;
+}
+.file{
+ display:block;
+ padding:15px;
+ border:1px dashed #00d9ff;
+ border-radius:9px;
+ margin-top:15px;
+ color:#00d9ff;
  cursor:pointer;
 }
-.generate{
- background:#00d9ff;
- color:#06121c;
-}
-.copy{
- margin-top:12px;
- background:#263c58;
- color:white;
-}
-#token{
- display:none;
- margin-top:20px;
- padding:15px;
- background:#080b14;
- border-radius:8px;
- color:#00d9ff;
- overflow-wrap:anywhere;
+#result{
+ margin-top:15px;
+ color:#9ca3af;
  font-size:13px;
+ overflow-wrap:anywhere;
 }
 footer{
- margin-top:25px;
- color:#75849a;
+ margin-top:35px;
+ color:#64748b;
  font-size:11px;
 }
-</style>
-</head>
-
-<body>
-<div class="card">
-
+</style></head><body>
+<div class="container"><header>
 <h1>PURE STATUS HD</h1>
-<p class="subtitle">|| DERUNE ||</p>
-
-<div class="status">● SYSTEM ONLINE</div>
-
-<button class="generate" onclick="generateToken()">
-GENERATE TOKEN
+<p>PHOTO & VIDEO STATUS OPTIMIZER</p>
+</header><div class="card">
+<h2>PHOTO HD</h2>
+<p>Optimalkan ukuran foto untuk WhatsApp Status.</p>
+<label class="file" for="photo">PILIH FOTO</label>
+<input type="file" id="photo" accept="image/*">
+<div id="photoResult"></div>
+</div><div class="card">
+<h2>VIDEO HD</h2>
+<p>Optimalkan ukuran video untuk WhatsApp Status.</p>
+<label class="file" for="video">PILIH VIDEO</label>
+<input type="file" id="video" accept="video/*">
+<div id="videoResult"></div>
+</div><div class="card">
+<h2>OFFICIAL GROUP</h2>
+<p>Gabung grup untuk mendapatkan petunjuk aktivasi.</p>
+<button class="group" onclick="joinGroup()">
+JOIN OFFICIAL GROUP
 </button>
-
-<div id="token"></div>
-
-<button class="copy" onclick="copyToken()">
-COPY TOKEN
-</button>
-
-<footer>© 2026 PURE STATUS HD</footer>
-
-</div>
-
-<script>
-let currentToken="";
-
-function generateToken(){
- currentToken="DEMO-"+crypto.randomUUID();
- document.getElementById("token").style.display="block";
- document.getElementById("token").textContent=currentToken;
-}
-
-function copyToken(){
- if(!currentToken){
-  alert("Generate token terlebih dahulu!");
-  return;
+</div><footer>
+PURE STATUS HD © 2026<br>
+POWERED BY DERUNE
+</footer></div><script>
+document.getElementById("photo").onchange=function(){
+ let f=this.files[0];
+ if(f){
+ document.getElementById("photoResult").textContent=
+ "Foto dipilih: "+f.name+" ("+(f.size/1024/1024).toFixed(2)+" MB)";
  }
- navigator.clipboard.writeText(currentToken)
- .then(()=>alert("Token berhasil disalin!"))
- .catch(()=>alert("Gagal menyalin token"));
+};
+
+document.getElementById("video").onchange=function(){
+ let f=this.files[0];
+ if(f){
+ document.getElementById("videoResult").textContent=
+ "Video dipilih: "+f.name+" ("+(f.size/1024/1024).toFixed(2)+" MB)";
+ }
+};
+
+function joinGroup(){
+ window.open("https://chat.whatsapp.com/HdCpxGYB3P81FaRWRb5Jl1?s=cl&p=a&iam=2","_blank");
 }
-</script>
-</body>
+</script></body>
 </html>
