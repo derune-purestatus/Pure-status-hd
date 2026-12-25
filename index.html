@@ -1,64 +1,121 @@
-<!DOCTYPE html><html lang="id">
+<!DOCTYPE html>
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PURE STATUS HD | DERUNE</title>
+<title>PURE STATUS HD</title>
+
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:#080b14;
+ color:white;
+ font-family:Arial,sans-serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
 }
-body {
-  margin: 0;
-  background: #0b0b0f;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+.card{
+ width:100%;
+ max-width:390px;
+ background:#121b2b;
+ border:1px solid #263c58;
+ border-radius:18px;
+ padding:30px 22px;
+ text-align:center;
 }
-header {
-  padding: 35px 15px;
-  background: #15151d;
-  border-bottom: 2px solid #00d9ff;
+h1{
+ color:#00d9ff;
+ letter-spacing:2px;
+ font-size:27px;
 }
-h1 {
-  color: #00d9ff;
-  letter-spacing: 2px;
+.subtitle{color:#9baabe;font-size:13px}
+.status{
+ margin:25px 0;
+ padding:12px;
+ background:#0b2633;
+ border-radius:8px;
+ color:#00e6a0;
+ font-size:12px;
 }
-main {
-  padding: 45px 20px;
+button{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:9px;
+ font-weight:bold;
+ cursor:pointer;
 }
-.card {
-  max-width: 400px;
-  margin: auto;
-  padding: 25px;
-  background: #1b1b25;
-  border-radius: 15px;
+.generate{
+ background:#00d9ff;
+ color:#06121c;
 }
-button {
-  background: #00d9ff;
-  color: #000;
-  border: none;
-  padding: 13px 28px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
+.copy{
+ margin-top:12px;
+ background:#263c58;
+ color:white;
 }
-footer {
-  margin-top: 50px;
-  color: #888;
-  font-size: 12px;
+#token{
+ display:none;
+ margin-top:20px;
+ padding:15px;
+ background:#080b14;
+ border-radius:8px;
+ color:#00d9ff;
+ overflow-wrap:anywhere;
+ font-size:13px;
+}
+footer{
+ margin-top:25px;
+ color:#75849a;
+ font-size:11px;
 }
 </style>
 </head>
-<body><header>
-  <h1>PURE STATUS HD</h1>
-  <p>|| DERUNE ||</p>
-</header><main>
-  <div class="card">
-    <h2>Selamat Datang!</h2>
-    <p>Portal Status WhatsApp HD</p>
-    <button>COMING SOON</button>
-  </div>
-</main><footer>
-  © 2026 PURE STATUS HD
-</footer></body>
+
+<body>
+<div class="card">
+
+<h1>PURE STATUS HD</h1>
+<p class="subtitle">|| DERUNE ||</p>
+
+<div class="status">● SYSTEM ONLINE</div>
+
+<button class="generate" onclick="generateToken()">
+GENERATE TOKEN
+</button>
+
+<div id="token"></div>
+
+<button class="copy" onclick="copyToken()">
+COPY TOKEN
+</button>
+
+<footer>© 2026 PURE STATUS HD</footer>
+
+</div>
+
+<script>
+let currentToken="";
+
+function generateToken(){
+ currentToken="DEMO-"+crypto.randomUUID();
+ document.getElementById("token").style.display="block";
+ document.getElementById("token").textContent=currentToken;
+}
+
+function copyToken(){
+ if(!currentToken){
+  alert("Generate token terlebih dahulu!");
+  return;
+ }
+ navigator.clipboard.writeText(currentToken)
+ .then(()=>alert("Token berhasil disalin!"))
+ .catch(()=>alert("Gagal menyalin token"));
+}
+</script>
+</body>
 </html>
